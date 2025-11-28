@@ -1,0 +1,1 @@
+To deploy the front end on windows, run `.\run_local.ps1`

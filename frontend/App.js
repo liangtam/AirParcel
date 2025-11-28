@@ -9,6 +9,8 @@ const generatedCodeDisplay = document.getElementById('generated-code');
 const codeInput = document.getElementById('code-input');
 const downloadBtn = document.getElementById('download-btn');
 
+const API_URL = "http://127.0.0.1:8001/api";
+
 let selectedFile = null;
 
 
@@ -47,23 +49,47 @@ function handleFileSelection(file) {
     resultArea.style.display = 'none';
 }
 
+async function getPermissionToUpload() {
+    const response = await fetch(`${API_URL}/initiate-upload`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            filename: selectedFile.name,
+            filesize: selectedFile.size,
+            content_type: selectedFile.type || 'application/octet-stream'
+        })
+    });
+
+    if (!response.ok) throw new Error("Backend Error");
+    
+    return await response.json();
+}
+
+async function uploadToS3(presigned_url) {
+    uploadBtn.textContent = "Uploading to S3...";
+    console.log(`[MOCK] Uploading to: ${presigned_url}`);
+    // TODO: Replace with await fetch(presigned_url, { method: 'PUT', body: selectedFile });
+    await new Promise(r => setTimeout(r, 1000));
+}
+
 uploadBtn.addEventListener('click', async () => {
     if (!selectedFile) return;
 
-    uploadBtn.textContent = "Encrypting & Uploading...";
+    uploadBtn.textContent = "Requesting Access...";
     uploadBtn.disabled = true;
 
-    await new Promise(r => setTimeout(r, 1500));
+    try {
+        const { transfer_code, presigned_url } = await getPermissionToUpload();
+        await uploadToS3(presigned_url);
 
-    const mockResponse = {
-        code: "RIVER-PLANT-9", 
-        expiresIn: 1800
-    };
-
-    uploadBtn.textContent = "Get Secure Code";
-    uploadBtn.disabled = false;
-    generatedCodeDisplay.textContent = mockResponse.code;
-    resultArea.style.display = 'block';
+        uploadBtn.textContent = "Get Secure Code";
+        generatedCodeDisplay.textContent = transfer_code;
+        resultArea.style.display = 'block';
+    } catch (err) {
+        alert("Upload Failed: " + err.message);
+    } finally {
+        uploadBtn.disabled = false;
+    }
 });
 
 
@@ -75,19 +101,33 @@ downloadBtn.addEventListener('click', async () => {
         return;
     }
 
-    downloadBtn.textContent = "Searching...";
+    downloadBtn.textContent = "Verifying...";
     downloadBtn.disabled = true;
 
-    await new Promise(r => setTimeout(r, 1500));
+    try {
+        const response = await fetch(`${API_URL}/get-download-url`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ transfer_code: code })
+        });
 
-    if (code === "RIVER-PLANT-9") {
-        alert("Success! Downloading file stub...");
-    } else {
-        alert("Error: Code not found or expired.");
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.detail || "Code invalid");
+        }
+
+        const data = await response.json();
+        
+        console.log(`[MOCK] Downloading from: ${data.download_url}`);
+        alert(`Success! File '${data.filename}' found. Downloading...`);
+        // window.location.href = data.download_url;
+
+    } catch (err) {
+        alert(err.message);
+    } finally {
+        downloadBtn.textContent = "Download";
+        downloadBtn.disabled = false;
     }
-
-    downloadBtn.textContent = "Download";
-    downloadBtn.disabled = false;
 });
 
 function formatBytes(bytes, decimals = 2) {
