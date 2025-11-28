@@ -1,0 +1,132 @@
+:root {
+    --primary: #2563EB; /* Royal Blue */
+    --primary-hover: #1D4ED8;
+    --bg: #F3F4F6;
+    --card-bg: #FFFFFF;
+    --text: #1F2937;
+    --text-light: #6B7280;
+    --border: #E5E7EB;
+    --error: #EF4444;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Header & Logo */
+header {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+.logo span { color: var(--text); }
+
+/* Main Container */
+main {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 1000px;
+    padding: 0 20px;
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    flex: 1;
+    min-width: 300px;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+
+.card h2 { margin-top: 0; font-size: 1.5rem; }
+.card p { color: var(--text-light); font-size: 0.9rem; margin-bottom: 20px; }
+
+/* Upload Zone */
+.drop-zone {
+    border: 2px dashed var(--primary);
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: #EFF6FF;
+    transition: all 0.2s;
+}
+
+.drop-zone.dragover {
+    background: #DBEAFE;
+    transform: scale(1.02);
+}
+
+.drop-zone p { pointer-events: none; }
+
+/* Buttons & Inputs */
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-sizing: border-box; /* Fix padding issues */
+}
+
+.btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.btn:hover { background: var(--primary-hover); }
+.btn:disabled { background: var(--text-light); cursor: not-allowed; }
+
+/* Results Area */
+.result-area {
+    margin-top: 20px;
+    padding: 15px;
+    background: #F0FDF4; /* Light Green */
+    border: 1px solid #BBF7D0;
+    border-radius: 8px;
+    text-align: center;
+    display: none; /* Hidden by default */
+}
+
+.code-display {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #15803D;
+    font-family: 'Courier New', monospace;
+    margin: 10px 0;
+    display: block;
+}

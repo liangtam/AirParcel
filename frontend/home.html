@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirParcel - Secure File Transfer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Air<span>Parcel</span></div>
+        <div style="color: var(--text-light);">Ephemeral, Encrypted, Instant.</div>
+    </header>
+
+    <main>
+        <section class="card" id="send-card">
+            <h2>Send a File</h2>
+            <p>Upload files up to 1GB. They will vanish in 30 minutes.</p>
+            
+            <div class="drop-zone" id="drop-zone">
+                <p><strong>Drag & Drop</strong> or Click to Browse</p>
+                <input type="file" id="file-input" hidden>
+            </div>
+
+            <div id="upload-status" style="margin-top: 15px; display:none;">
+                <span id="file-name-display"></span>
+                <button id="upload-btn" class="btn" style="margin-top: 10px;">Get Secure Code</button>
+            </div>
+
+            <div class="result-area" id="result-area">
+                <span>Share this code:</span>
+                <span class="code-display" id="generated-code">---</span>
+                <small>Valid for 30 minutes</small>
+            </div>
+        </section>
+
+        <section class="card" id="receive-card">
+            <h2>Receive a File</h2>
+            <p>Enter the code provided by the sender.</p>
+            
+            <input type="text" id="code-input" placeholder="e.g. RIVER-PLANT-9" maxlength="20">
+            <button id="download-btn" class="btn">Download</button>
+        </section>
+    </main>
+
+    <script src="App.js"></script>
+</body>
+</html>
