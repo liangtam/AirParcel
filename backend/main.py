@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from mangum import Mangum
 import models
 import services
+import os
+from fastapi import Request
 
 app = FastAPI()
 
@@ -14,6 +16,18 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.middleware("http")
+async def kill_switch_middleware(request: Request, call_next):
+    if os.environ.get("EMERGENCY_SHUTDOWN") == "true":
+        if "/api/" in request.url.path:
+            return {
+                "status_code": 503, 
+                "content": {"detail": "Service is temporarily paused for maintenance."}
+            }
+    
+    response = await call_next(request)
+    return response
 
 # --- ROUTES ---
 @app.get("/")

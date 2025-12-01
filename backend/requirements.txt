@@ -1,4 +1,7 @@
 fastapi
 uvicorn
 pydantic
-mangum  # This is the magic bridge between FastAPI and AWS Lambda
+mangum  
+locust
+pytest
+httpx
