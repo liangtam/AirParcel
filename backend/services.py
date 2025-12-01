@@ -47,6 +47,21 @@ class MockDatabase:
         data = self._db.get(code)
         print(f"[DB] Retrieved: {code} -> {data}")
         return data
+    
+    def find_code_by_hash(self, target_hash: str):
+        """
+        Scans the DB for an existing, non-expired file with this hash.
+        (Inefficient for Mock, but GSI-optimized in DynamoDB).
+        """
+        import time
+        current_time = time.time()
+
+        for code, data in self._db.items():
+            if data.get('file_hash') == target_hash:
+                expires_at = data.get('expires_at', 0)
+                if expires_at > current_time:
+                    return code
+        return None
 
 # Singleton instances to be used by the app
 storage = MockStorageService()

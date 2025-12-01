@@ -50,13 +50,16 @@ function handleFileSelection(file) {
 }
 
 async function getPermissionToUpload() {
+    const fileHash = await calculateFileHash(selectedFile);
+    console.log("File Hash:", fileHash);
     const response = await fetch(`${API_URL}/initiate-upload`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             filename: selectedFile.name,
             filesize: selectedFile.size,
-            content_type: selectedFile.type || 'application/octet-stream'
+            content_type: selectedFile.type || 'application/octet-stream',
+            file_hash: fileHash 
         })
     });
 
@@ -137,4 +140,14 @@ function formatBytes(bytes, decimals = 2) {
     const sizes = ['Bytes', 'KB', 'MB', 'GB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+}
+
+// --- Hashing Utility ---
+async function calculateFileHash(file) {
+    const arrayBuffer = await file.arrayBuffer();
+    const hashBuffer = await crypto.subtle.digest('SHA-256', arrayBuffer);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    // Convert bytes to hex string
+    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    return hashHex;
 }
