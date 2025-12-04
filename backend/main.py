@@ -5,6 +5,9 @@ import models
 import services
 import os
 import time
+import logging
+import json
+import uuid
 from fastapi import Request
 
 app = FastAPI()
@@ -28,6 +31,47 @@ async def kill_switch_middleware(request: Request, call_next):
             }
     
     response = await call_next(request)
+    return response
+
+# --- LOGGING CONFIGURATION ---
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("airparcel")
+
+@app.middleware("http")
+async def structured_logging_middleware(request: Request, call_next):
+    start_time = time.time()
+    
+    trace_id = request.headers.get("X-Amzn-Trace-Id") or str(uuid.uuid4())
+    
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+    except Exception as e:
+        status_code = 500
+        logger.error(json.dumps({
+            "event": "application_error",
+            "trace_id": trace_id,
+            "error": str(e)
+        }))
+        raise e
+
+    process_time = time.time() - start_time
+    latency_ms = round(process_time * 1000, 2)
+    
+    log_entry = {
+        "level": "INFO",
+        "trace_id": trace_id,           # Connects logs to X-Ray
+        "path": request.url.path,       # e.g., /api/initiate-upload
+        "method": request.method,       # GET, POST
+        "status_code": status_code,     # 200, 404, 500
+        "latency_ms": latency_ms,       # For Performance Monitoring
+        "client_ip": request.client.host, # For Security/Rate Limiting
+        "user_agent": request.headers.get("user-agent"),
+        "performance_alert": "slow" if latency_ms > 1000 else "ok"
+    }
+    
+    print(json.dumps(log_entry))
+    
     return response
 
 # --- ROUTES ---
