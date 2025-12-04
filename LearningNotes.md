@@ -7,7 +7,13 @@ Non-AWS specific tech: Python, FastAPI, HTML, CSS, JS
 We constructed the FE and BE using the non-aws specific tech first because we were both more familiar with full-stack dev. Then, we proceeded to integrate with AWS infra.
 
 ## Quick AWS Notes
-- IAM role is generally safer than IAM user because the former has no credentials associated with it.
+- Create IAM role iwth S3, Dynamo, and Lambda permissions
+    - IAM role is generally safer than IAM user because the former has no credentials associated with it.
+- Deploy BE to Lambda
+    - Package the code as ZIP file https://www.youtube.com/watch?v=dsH2QC6O3Gg
+- Attach IAM role to the Lambda
+- Create API gateway
+- Deploy API gateway, FE calls the URLs API gateway gives
 
 ## Deployment Options
 **Deploy BE to AWS**

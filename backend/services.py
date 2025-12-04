@@ -1,11 +1,21 @@
 import random
 import uuid
+import boto3
+from botocore.config import Config
+
 
 # A small subset of words for the MVP. Should grab a library for a larger list.
 WORD_LIST = [
     "RIVER", "PLANT", "BLUE", "SHOE", "TREE", "SKY", 
     "CLOUD", "MOON", "SUN", "STAR", "RED", "FAST"
 ]
+
+region = 'ca-central-1'
+s3_client = boto3.client(
+            "s3",
+            region_name = region,
+            config=Config(signature_version="s3v4")
+        )
 
 def generate_transfer_code():
     """Generates a code like RIVER-PLANT-9"""
@@ -17,16 +27,38 @@ def generate_transfer_code():
 
 
 # TODO: Replace these functions to generate an actual presigned url using Boto3
-class MockStorageService:
+class StorageService:
     """
-    Simulates AWS S3. 
-    It returns fake URLs so the frontend can 'pretend' to upload.
+    Generates presigned url for upload.
+    Expires in 30 minutes by default.
     """
-    def generate_presigned_upload_url(self, filename: str):
-        return f"https://s3.amazonaws.com/fake-bucket/{filename}?signature=fake123"
+    def generate_presigned_upload_url(self, filename: str, expiry:int =1800000):
+        url = s3_client.generate_presigned_url(
+            ClientMethod ="put_object",
+            Params = {
+                "Bucket": "airparcel-files",
+                "Key": filename
+            },
+            ExpiresIn=expiry
 
-    def generate_presigned_download_url(self, file_key: str):
-        return f"https://s3.amazonaws.com/fake-bucket/{file_key}?signature=fakeDownload123"
+        )
+        print(f"URL: {url}")
+        return url
+    """
+    Generates presigned url for download.
+    Expires in 30 minutes by default.
+    """
+    def generate_presigned_download_url(self, filename: str, expiry:int =1800000):
+        url = s3_client.generate_presigned_url(
+            ClientMethod ="get_object",
+            Params = {
+                "Bucket": "airparcel-files",
+                "Key": filename
+            },
+            ExpiresIn=expiry
+
+        )
+        return url
 
 
 
@@ -64,5 +96,5 @@ class MockDatabase:
         return None
 
 # Singleton instances to be used by the app
-storage = MockStorageService()
+storage = StorageService()
 db = MockDatabase()

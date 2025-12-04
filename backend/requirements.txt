@@ -5,3 +5,4 @@ mangum
 locust
 pytest
 httpx
+boto3
