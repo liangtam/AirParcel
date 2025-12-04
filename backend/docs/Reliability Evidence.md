@@ -40,17 +40,17 @@ Configuration: We implemented a Structured JSON Logging middleware where our app
 
 **Incident B**: Viral File, DynamoDB Throttling
 
-**Scenario**: A user shares a file that goes viral on Twitter. 10,000 users try to download it simultaneously.
+- **Scenario**: A user shares a file that goes viral on Twitter. 10,000 users try to download it simultaneously.
 
-**Trigger**: CloudWatch Alarm: DynamoDB ReadThrottledRequests > 50. Users report `500 Internal Server Error`.
+- **Trigger**: CloudWatch Alarm: DynamoDB ReadThrottledRequests > 50. Users report `500 Internal Server Error`.
 
-Diagnosis: The free tier of DynamoDB is overwhelmed due to our provisioned limits.
+    Diagnosis: The free tier of DynamoDB is overwhelmed due to our provisioned limits.
 
-**Mitigation**:
+- **Mitigation**:
 
-1. Scale Up and log into AWS DynamoDB Console → Tables → AirParcelMetadata.
+    1. Scale Up and log into AWS DynamoDB Console → Tables → AirParcelMetadata.
 
-2. Action: Switch from "Provisioned" to Auto-scaling "On-Demand".
+    2. Action: Switch from "Provisioned" to Auto-scaling "On-Demand".
 
-**Expected Result**: AWS immediately allocates more power to Dynamo DB. Error rates drop to 0%. Cost per request increases slightly, but availability is maintained. Manually lower permissions after incident, consider swapping infrastructure permanently to demand based. 
+- **Expected Result**: AWS immediately allocates more power to Dynamo DB. Error rates drop to 0%. Cost per request increases slightly, but availability is maintained. Manually lower permissions after incident, consider swapping infrastructure permanently to demand based. 
 
