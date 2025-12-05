@@ -10,7 +10,14 @@ class UploadRequest(BaseModel):
 class UploadResponse(BaseModel):
     transfer_code: str
     presigned_url: str
-    expires_in: int
+    expires_in: float
 
 class DownloadRequest(BaseModel):
     transfer_code: str
+
+# class FileUploadMetadata():
+#     filename: str
+#     filesize: int
+#     s3_key: str
+#     file_hash: str
+#     expires_at: int

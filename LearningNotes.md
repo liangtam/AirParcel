@@ -9,15 +9,41 @@ We constructed the FE and BE using the non-aws specific tech first because we we
 ## Quick AWS Notes
 ### Flow
 - Create IAM role with S3, Dynamo, and Lambda permissions
-    - IAM role is generally safer than IAM user because the former has no credentials associated with it.
+    - **IAM role is generally safer** than IAM user because the former has no credentials associated with it.
 - Deploy BE to Lambda
     - Package the code as ZIP file https://www.youtube.com/watch?v=dsH2QC6O3Gg
 - Attach IAM role to the Lambda
 - Create API gateway
 - Deploy API gateway, FE calls the URLs API gateway gives
 
-### S3
+### Setting up Services
+- Do it via the AWS console. AWS has pretty good documentation on quick set up tutorials :)
+
+### Testing Your AWS Setup
+To test your actual AWS infra
+- Need to create an IAM user (don't use root user) and generate access key and secret key
+- Do aws configure, enter those keys as prompted
+- Then, your application should know to look at the config that'd be created, and hooray!
+
+To simulate realistic AWS infra, but not necessarily your own
+- Use LocalStack
+
+We did not simulate and instead actually tested our infra.
+
+### Best Practices
+- Do NOT use root user for authentication!!! Create IAM users instead, e.g. for `aws configure`
+- Use IAM roles over IAM users since it's safer and provides temporary access rather than long-term credentials
+
+### S3 Gotchas
 - Ensure your bucket has CORS configured so your frontend can make calls to the presigned urls for your S3 bucket >.<
+- Ensure your expiry time for presigned-urls isn't set too high!
+- S3 uses seconds, not milliseconds, for expiry
+
+### DynamoDB Notes
+- Create an index for attributes you frequently query on!
+
+### Misc notes
+- It is normal for your presigned url to have access key in it. Secret key is the risky thing
 
 ## Deployment Options
 **Deploy BE to AWS**
@@ -26,7 +52,7 @@ We constructed the FE and BE using the non-aws specific tech first because we we
     - **Cons**: Relying heavily on AWS. More risk of cost.
 2. **(CHOSEN)** Write FastAPI BE, map lambda functions to the FastAPI BE, set up API Gateway. Create IAM role.
     - **Pros**: Fast. Safe IAM policy. Already completed FastAPI BE because we weren't sure at that time how lambdas worked.
-    - **Cons**: Slightly slower to map lambda to FastAPI.
+    - **Cons**: Slightly slower to map lambda to FastAPI (we map by using `magnum` in this case, which was super easy)
     - **Neither pro nor con**: Slightly more "diverse" infra.
 
 **Deploy to Render or other free deployment sites**
@@ -36,7 +62,10 @@ We constructed the FE and BE using the non-aws specific tech first because we we
 
 We choose option 2 since our fastAPI was already written, and we get to learn how to use AWS.
 
-# Resources
-- https://repost.aws/articles/ARG-kW2qz8S8WOK6iDH7v36A/generating-secure-s3-get-presigned-urls-with-the-aws-sdk-in-python
+## Resources
+- Get and Put S3 Boto3 guide https://jimbobbennett.dev/blogs/get-put-s3-boto/
+- S3 Boto3 guide https://repost.aws/articles/ARG-kW2qz8S8WOK6iDH7v36A/generating-secure-s3-get-presigned-urls-with-the-aws-sdk-in-python
 - IAM role vs user https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html
 - Creating IAM policy https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Integrating.Authorizing.IAM.S3CreatePolicy.html
+- DynamoDB and Boto3 guide https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/programming-with-python.html
+- https://www.programiz.com/python-programming/datetime/strftime 

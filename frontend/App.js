@@ -73,17 +73,14 @@ async function getPermissionToUpload() {
 async function uploadToS3(presigned_url) {
     uploadBtn.textContent = "Uploading to S3...";
     if (VERBOSE) console.log(`Uploading to: ${presigned_url}`);
-    try {
-        const response = await fetch(presigned_url, { method: 'PUT', body: selectedFile });
-        await new Promise(r => setTimeout(r, 1000));
-        if (!response.ok) {
-            if (VERBOSE) console.log(`Error: ${response.statusText}`)
-            throw new Error("Could not upload to S3.")
-        } else {
-            console.log("Successfully uploaded to S3.")
-        }
-    } catch (err) {
-        console.log(err)
+
+    const response = await fetch(presigned_url, { method: 'PUT', body: selectedFile });
+    await new Promise(r => setTimeout(r, 1000));
+    if (!response.ok) {
+        if (VERBOSE) console.log(`Error: ${response.statusText}`)
+        throw new Error("Could not upload to S3.")
+    } else {
+        console.log("Successfully uploaded to S3.")
     }
 }
 
@@ -121,13 +118,12 @@ downloadBtn.addEventListener('click', async () => {
     downloadBtn.disabled = true;
 
     try {
-        const response = await fetch(`${LOCAL_API_URL
-        
-        }/get-download-url`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ transfer_code: code })
-        });
+        const response = await fetch(`${LOCAL_API_URL}/get-download-url`,
+            {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ transfer_code: code })
+            });
 
         if (!response.ok) {
             const errorData = await response.json();
