@@ -82,7 +82,7 @@ class DatabaseService:
                 "filesize": metadata['filesize'],
                 "s3_key": metadata['s3_key'],
                 "file_hash": metadata['file_hash'],
-                "expires_at": int(metadata['expires_at'])
+                "expires_at": metadata['expires_at']
             }
         )
         print(f"[DB] Saved: {code} -> {metadata}")
@@ -111,7 +111,7 @@ class DatabaseService:
         # (Inefficient for Mock, but GSI-optimized in DynamoDB).
         # """
         # import time
-        # current_time = time.time()
+        # current_time = int(time.time())
 
         # # for code, data in self._db.items():
         # #     if data.get('file_hash') == target_hash:

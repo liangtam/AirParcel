@@ -99,7 +99,7 @@ def initiate_upload(request: models.UploadRequest):
         }
     code = services.generate_transfer_code()
     expires_in = 1800
-    expires_at = time.time() + expires_in
+    expires_at = int(time.time() + expires_in)
     if (VERBOSE): print(f"EXPIRES_AT: {expires_at}")
     
     s3_url, file_key = services.storage.generate_presigned_upload_url(request.filename)
