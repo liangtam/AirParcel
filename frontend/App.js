@@ -135,7 +135,6 @@ downloadBtn.addEventListener('click', async () => {
         
         console.log(`Downloading from: ${presignedUrl}`);
         alert(`Success! File '${data.filename}' found. Downloading...`);
-        const link = document.createElement('a');
         window.location.href = presignedUrl;
 
     } catch (err) {
