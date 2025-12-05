@@ -16,3 +16,9 @@ On windows
 - `cd` into the `frontend` folder
 - run `.\run_local.ps1`
 
+## Testing Backend Locally
+- First request for AWS IAM user credentials by dming @tingting33 on Discord. The APIs will always fail without AWS authentication.
+- Use Postman or Hoppscotch to try the APIs!
+![image](https://github.students.cs.ubc.ca/user-attachments/assets/a3f78118-d962-41d8-a666-a371875aaf18)
+
+
