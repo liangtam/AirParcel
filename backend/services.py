@@ -88,41 +88,47 @@ class DatabaseService:
         print(f"[DB] Saved: {code} -> {metadata}")
 
     def get_metadata(self, code):
-        # response = self.table.query(
-        #     KeyConditionExpression=Key('transfer_code').eq(code)
-        # )
-        # metadata = {
-        #         "filename": response.filename,
-        #         "filesize": response.filesize,
-        #         "s3_key": response.s3_key,
-        #         "file_hash": response.file_hash,
-        #         "expires_at": response.expires_at
-        # }
-        # print(f"[DB] Retrieved: {code} -> {response}")
-        # if (VERBOSE):
-        #     print(f"Returning: {metadata}")
+        if (VERBOSE): print(f"get_metadata arg: {code}")
+        response = self.table.query(
+            KeyConditionExpression=Key('transfer_code').eq(code)
+        )
+        if (VERBOSE): print(f"get_metadata RESPONSE: {response}")
+        items = response['Items']
+        metadata = None 
+        if (len(items) == 1):
+            item = items[0]
+            metadata = {
+                "filename": item['filename'],
+                "filesize": item['filesize'],
+                "s3_key": item['s3_key'],
+                "file_hash": item['file_hash'],
+                "expires_at": item['expires_at']
+            }
+        print(f"[DB] Retrieved: {code} -> {metadata}")
 
-        # return metadata
+        return metadata
         pass
     
     def find_code_by_hash(self, target_hash: str):
-        # """
-        # Scans the DB for an existing, non-expired file with this hash.
-        # (Inefficient for Mock, but GSI-optimized in DynamoDB).
-        # """
-        # import time
-        # current_time = int(time.time())
+        """
+        Scans the DB for an existing, non-expired file with this hash.
+        (Inefficient for Mock, but GSI-optimized in DynamoDB).
+        """
+        import time
+        current_time = int(time.time())
 
-        # # for code, data in self._db.items():
-        # #     if data.get('file_hash') == target_hash:
-        # #         expires_at = data.get('expires_at', 0)
-        # #         if expires_at > current_time:
-        # #             return code
-        # response = self.table.scan(
-        #     FilterExpression=Attr('file_hash').eq(target_hash) & Attr('expires_at').gt(current_time)
-        # )
-        # if (VERBOSE): print(f"find_code_by_hash: found response {response}")
-        # return response
+        # for code, data in self._db.items():
+        #     if data.get('file_hash') == target_hash:
+        #         expires_at = data.get('expires_at', 0)
+        #         if expires_at > current_time:
+        #             return code
+        response = self.table.scan(
+            FilterExpression=Attr('file_hash').eq(target_hash) & Attr('expires_at').gt(current_time)
+        )
+        if (VERBOSE): print(f"find_code_by_hash: found response {response}")
+        items = response['Items']
+        if (len(items) > 0):
+            return items[0]["transfer_code"]
         pass
 
 # Singleton instances to be used by the app
