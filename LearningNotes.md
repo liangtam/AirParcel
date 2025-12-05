@@ -41,6 +41,7 @@ We did not simulate and instead actually tested our infra.
 
 ### DynamoDB Notes
 - Create an index for attributes you frequently query on!
+- You can set TTL based on an attribute in your table (e.g. in our case, `expires_at` table)
 
 ### Misc notes
 - It is normal for your presigned url to have access key in it. Secret key is the risky thing
@@ -68,4 +69,6 @@ We choose option 2 since our fastAPI was already written, and we get to learn ho
 - IAM role vs user https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html
 - Creating IAM policy https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Integrating.Authorizing.IAM.S3CreatePolicy.html
 - DynamoDB and Boto3 guide https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/programming-with-python.html
-- https://www.programiz.com/python-programming/datetime/strftime 
+- https://www.programiz.com/python-programming/datetime/strftime
+- Enable DynamoDB TTL https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-how-to.html 
+-  

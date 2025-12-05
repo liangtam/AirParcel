@@ -1,14 +1,16 @@
 # AI Collaboration Notes
+**Deployment options**
+wip
 
 **Decision**: Identity Management (Auth)
 
-**Prompt**: "Should I implement AWS Cognito to force users to create accounts so I can enforce upload quotas?"
+Prompt: "Should I implement AWS Cognito to force users to create accounts so I can enforce upload quotas?"
 
-**AI Output**: The AI argued that forced login contradicts the "frictionless" value proposition of the app (as even AirDrop doesn't require a login). It proposed an Accountless model, using IP-based tracking for quotas and file hashes for abuse prevention.
+AI Output: The AI argued that forced login contradicts the "frictionless" value proposition of the app (as even AirDrop doesn't require a login). It proposed an Accountless model, using IP-based tracking for quotas and file hashes for abuse prevention.
 
-**Decision**: DISCARD the accounts.
+Decision: DISCARD the accounts.
 
-**Reasoning**: We completely discarded the User Account requirement to avoid the need to set up Cognito. The operational overhead of managing PII and the friction of a sign-up wall would have killed the product's core tenant of Instant Transfer.
+Reasoning: We completely discarded the User Account requirement to avoid the need to set up Cognito. The operational overhead of managing PII and the friction of a sign-up wall would have killed the product's core tenant of Instant Transfer.
 
 **The Human-Readable Code** 
 
