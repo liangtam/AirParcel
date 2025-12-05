@@ -125,8 +125,11 @@ def get_download_url(request: models.DownloadRequest):
     
     if not metadata:
         # This is where the rate limiter will eventually go
-        raise HTTPException(status_code=404, detail="Code not found or expired")
-        
+        raise HTTPException(status_code=404, detail="Code not found.")
+    curr_time = int(time.time())
+    if (curr_time > metadata["expires_at"]):
+        raise HTTPException(status_code=404, detail="Code expired.")
+
     s3_url = services.storage.generate_presigned_download_url(filename=metadata["filename"], file_key=metadata['s3_key'])
     
     return {
