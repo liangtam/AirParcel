@@ -127,7 +127,7 @@ def get_download_url(request: models.DownloadRequest):
         # This is where the rate limiter will eventually go
         raise HTTPException(status_code=404, detail="Code not found or expired")
         
-    s3_url = services.storage.generate_presigned_download_url(metadata['s3_key'])
+    s3_url = services.storage.generate_presigned_download_url(filename=metadata["filename"], file_key=metadata['s3_key'])
     
     return {
         "download_url": s3_url,

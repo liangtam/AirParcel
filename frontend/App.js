@@ -131,10 +131,12 @@ downloadBtn.addEventListener('click', async () => {
         }
 
         const data = await response.json();
+        presignedUrl = data.download_url
         
-        console.log(`[MOCK] Downloading from: ${data.download_url}`);
+        console.log(`Downloading from: ${presignedUrl}`);
         alert(`Success! File '${data.filename}' found. Downloading...`);
-        // window.location.href = data.download_url;
+        const link = document.createElement('a');
+        window.location.href = presignedUrl;
 
     } catch (err) {
         alert(err.message);

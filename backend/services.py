@@ -1,4 +1,5 @@
 from decimal import Decimal
+import mimetypes
 import random
 import uuid
 import boto3
@@ -56,12 +57,14 @@ class StorageService:
     Generates presigned url for download.
     Expires in 30 minutes by default.
     """
-    def generate_presigned_download_url(self, file_key: str, expiry:int=1800):
+    def generate_presigned_download_url(self, filename:str, file_key: str, expiry:int=1800):
         url = s3_client.generate_presigned_url(
             ClientMethod ="get_object",
             Params = {
                 "Bucket": "airparcel-files",
-                "Key": file_key
+                "Key": file_key,
+                # "ResponseContentType": "application/octet-stream"
+                "ResponseContentDisposition": f'attachment; filename="{filename}"'
             },
             ExpiresIn=expiry
         )
