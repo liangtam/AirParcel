@@ -32,7 +32,7 @@ class StorageService:
     Generates presigned url for upload.
     Expires in 30 minutes by default.
     """
-    def generate_presigned_upload_url(self, filename: str, expiry:int=1800000):
+    def generate_presigned_upload_url(self, filename: str, expiry:int=1800):
         url = s3_client.generate_presigned_url(
             ClientMethod ="put_object",
             Params = {
@@ -48,7 +48,7 @@ class StorageService:
     Generates presigned url for download.
     Expires in 30 minutes by default.
     """
-    def generate_presigned_download_url(self, filename: str, expiry:int=1800000):
+    def generate_presigned_download_url(self, filename: str, expiry:int=1800):
         url = s3_client.generate_presigned_url(
             ClientMethod ="get_object",
             Params = {

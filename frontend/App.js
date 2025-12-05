@@ -9,9 +9,11 @@ const generatedCodeDisplay = document.getElementById('generated-code');
 const codeInput = document.getElementById('code-input');
 const downloadBtn = document.getElementById('download-btn');
 
-const API_URL = "http://127.0.0.1:8001/api";
+const LOCAL_API_URL = "http://127.0.0.1:8001/api";
 
 let selectedFile = null;
+
+let VERBOSE = true
 
 
 // Click to Browse
@@ -51,8 +53,8 @@ function handleFileSelection(file) {
 
 async function getPermissionToUpload() {
     const fileHash = await calculateFileHash(selectedFile);
-    console.log("File Hash:", fileHash);
-    const response = await fetch(`${API_URL}/initiate-upload`, {
+    if (VERBOSE) console.log("File Hash:", fileHash);
+    const response = await fetch(`${LOCAL_API_URL}/initiate-upload`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -70,9 +72,19 @@ async function getPermissionToUpload() {
 
 async function uploadToS3(presigned_url) {
     uploadBtn.textContent = "Uploading to S3...";
-    console.log(`[MOCK] Uploading to: ${presigned_url}`);
-    // TODO: Replace with await fetch(presigned_url, { method: 'PUT', body: selectedFile });
-    await new Promise(r => setTimeout(r, 1000));
+    if (VERBOSE) console.log(`Uploading to: ${presigned_url}`);
+    try {
+        const response = await fetch(presigned_url, { method: 'PUT', body: selectedFile });
+        await new Promise(r => setTimeout(r, 1000));
+        if (!response.ok) {
+            if (VERBOSE) console.log(`Error: ${response.statusText}`)
+            throw new Error("Could not upload to S3.")
+        } else {
+            console.log("Successfully uploaded to S3.")
+        }
+    } catch (err) {
+        console.log(err)
+    }
 }
 
 uploadBtn.addEventListener('click', async () => {
@@ -80,12 +92,13 @@ uploadBtn.addEventListener('click', async () => {
 
     uploadBtn.textContent = "Requesting Access...";
     uploadBtn.disabled = true;
+    if (VERBOSE) console.log("Upload button clicked.")
 
     try {
         const { transfer_code, presigned_url } = await getPermissionToUpload();
         await uploadToS3(presigned_url);
 
-        uploadBtn.textContent = "Get Secure Code";
+        uploadBtn.textContent = "Upload";
         generatedCodeDisplay.textContent = transfer_code;
         resultArea.style.display = 'block';
     } catch (err) {
@@ -108,7 +121,9 @@ downloadBtn.addEventListener('click', async () => {
     downloadBtn.disabled = true;
 
     try {
-        const response = await fetch(`${API_URL}/get-download-url`, {
+        const response = await fetch(`${LOCAL_API_URL
+        
+        }/get-download-url`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ transfer_code: code })
