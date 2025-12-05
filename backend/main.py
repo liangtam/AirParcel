@@ -81,6 +81,7 @@ def health_check():
 
 @app.post("/api/initiate-upload", response_model=models.UploadResponse)
 def initiate_upload(request: models.UploadRequest):
+    print("Calling initiate_upload")
 
     existing_code = services.db.find_code_by_hash(request.file_hash)
     
