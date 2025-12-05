@@ -1,3 +1,4 @@
+from decimal import Decimal
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from mangum import Mangum
@@ -89,12 +90,12 @@ def initiate_upload(request: models.UploadRequest):
     if existing_code:
         print(f"[Idempotency] Duplicate upload detected. Returning existing code: {existing_code}")
         metadata = services.db.get_metadata(existing_code)
-        s3_url = services.storage.generate_presigned_upload_url(metadata['filename'])
-        remaining_time = int(metadata['expires_at'] - time.time())
+        # s3_url = services.storage.generate_presigned_upload_url(metadata['filename'])
+        remaining_time = int(metadata['expires_at'] - Decimal(time.time()))
         
         return {
             "transfer_code": existing_code,
-            "presigned_url": s3_url,
+            "presigned_url": "N/A. File already uploaded to S3.",
             "expires_in": remaining_time
         }
     code = services.generate_transfer_code()

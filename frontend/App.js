@@ -93,14 +93,18 @@ uploadBtn.addEventListener('click', async () => {
 
     try {
         const { transfer_code, presigned_url } = await getPermissionToUpload();
-        await uploadToS3(presigned_url);
+        if (presigned_url == "N/A. File already uploaded to S3.") {
+            alert("This file is already uploaded.")
+        } else {
+            await uploadToS3(presigned_url);
+        }
 
-        uploadBtn.textContent = "Upload";
         generatedCodeDisplay.textContent = transfer_code;
-        resultArea.style.display = 'block';
     } catch (err) {
         alert("Upload Failed: " + err.message);
     } finally {
+        uploadBtn.textContent = "Upload";
+        resultArea.style.display = 'block';
         uploadBtn.disabled = false;
     }
 });

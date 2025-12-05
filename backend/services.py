@@ -1,11 +1,14 @@
 from decimal import Decimal
 import mimetypes
+import os
 import random
 import uuid
 import boto3
 from boto3.dynamodb.conditions import Key, Attr
 from datetime import datetime
 from botocore.config import Config
+
+from utils import create_filekey
 
 VERBOSE = True
 # A small subset of words for the MVP. Should grab a library for a larger list.
@@ -39,9 +42,7 @@ class StorageService:
     Expires in 30 minutes by default.
     """
     def generate_presigned_upload_url(self, filename: str, expiry:int=1800):
-        now = datetime.now()
-        curr_time_str = now.strftime("%m%d%Y%H%M%S") # to ensure no file overwrites for files with same name
-        file_key = filename + "_" + curr_time_str
+        file_key = create_filekey(filename)
         url = s3_client.generate_presigned_url(
             ClientMethod ="put_object",
             Params = {
@@ -125,8 +126,9 @@ class DatabaseService:
         #         expires_at = data.get('expires_at', 0)
         #         if expires_at > current_time:
         #             return code
-        response = self.table.scan(
-            FilterExpression=Attr('file_hash').eq(target_hash) & Attr('expires_at').gt(current_time)
+        response = self.table.query(
+            IndexName="FileHashIndex",
+            KeyConditionExpression=Key('file_hash').eq(target_hash) & Key('expires_at').gt(current_time)
         )
         if (VERBOSE): print(f"find_code_by_hash: found response {response}")
         items = response['Items']
