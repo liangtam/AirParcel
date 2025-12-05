@@ -96,7 +96,8 @@ def initiate_upload(request: models.UploadRequest):
         return {
             "transfer_code": existing_code,
             "presigned_url": "N/A. File already uploaded to S3.",
-            "expires_in": remaining_time
+            "expires_in": remaining_time,
+            "status": "already_exists"
         }
     code = services.generate_transfer_code()
     expires_in = 1800
@@ -117,7 +118,8 @@ def initiate_upload(request: models.UploadRequest):
     return {
         "transfer_code": code,
         "presigned_url": s3_url,
-        "expires_in": expires_in
+        "expires_in": expires_in,
+        "status": "success"
     }
 
 @app.post("/api/get-download-url")

@@ -92,8 +92,8 @@ uploadBtn.addEventListener('click', async () => {
     if (VERBOSE) console.log("Upload button clicked.")
 
     try {
-        const { transfer_code, presigned_url } = await getPermissionToUpload();
-        if (presigned_url == "N/A. File already uploaded to S3.") {
+        const { transfer_code, presigned_url, _, status } = await getPermissionToUpload();
+        if (status == "already_exists") {
             alert("This file is already uploaded.")
         } else {
             await uploadToS3(presigned_url);

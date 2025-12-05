@@ -11,6 +11,7 @@ class UploadResponse(BaseModel):
     transfer_code: str
     presigned_url: str
     expires_in: float
+    status: str
 
 class DownloadRequest(BaseModel):
     transfer_code: str
