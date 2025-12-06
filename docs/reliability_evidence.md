@@ -6,18 +6,6 @@ Max users 100 req/sec.
 
 ![alt text](dummy_chaos_test.png)
 
-# AirParcel Backend: Chaos & Load Testing Notes
-
-## Purpose
-
-The goal of these tests is to validate **system reliability, resilience, and performance** under realistic and extreme conditions. This includes:
-
-- Ensuring API endpoints remain functional under high load.  
-- Verifying the idempotency and correctness of file uploads.  
-- Observing system behavior during network instability and simulated failures.  
-
----
-
 ## Test Environment
 
 | Component       | Configuration                     |
