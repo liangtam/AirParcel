@@ -23,8 +23,8 @@ Feel free to use the dummy text file in `test_data` folder to test upload and do
 - First request for AWS IAM user credentials by dming @tingting33 on Discord. The APIs will always fail without AWS authentication.
 - Use Postman or Hoppscotch to try the APIs!
 ![image](https://github.students.cs.ubc.ca/user-attachments/assets/a3f78118-d962-41d8-a666-a371875aaf18)
-
-## Dev deployment
+---
+#Dev deployment
 ## Testing the Dev Deployed APIs
 - Use Postman or Hoppscotch! :)
 - https://cbve0dgmh8.execute-api.ca-central-1.amazonaws.com/dev/
