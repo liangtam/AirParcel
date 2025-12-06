@@ -63,6 +63,10 @@ We did not simulate and instead actually tested our infra.
 
 We choose option 2 since our fastAPI was already written, and we get to learn how to use AWS.
 
+## Deployment Gotchas
+- Make sure the main files are at root of zip
+- ensure zip files include dependencies by **using docker**. Dont just download dependencies manually on your own on your machine and put it in zip. Docker must use lambda image to download the dependencies for it to work
+
 ## Resources
 - Get and Put S3 Boto3 guide https://jimbobbennett.dev/blogs/get-put-s3-boto/
 - S3 Boto3 guide https://repost.aws/articles/ARG-kW2qz8S8WOK6iDH7v36A/generating-secure-s3-get-presigned-urls-with-the-aws-sdk-in-python
@@ -71,4 +75,5 @@ We choose option 2 since our fastAPI was already written, and we get to learn ho
 - DynamoDB and Boto3 guide https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/programming-with-python.html
 - https://www.programiz.com/python-programming/datetime/strftime
 - Enable DynamoDB TTL https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-how-to.html 
--  
+- Change lambda handler https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html
+- 

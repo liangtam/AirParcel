@@ -10,6 +10,9 @@ const codeInput = document.getElementById('code-input');
 const downloadBtn = document.getElementById('download-btn');
 
 const LOCAL_API_URL = "http://127.0.0.1:8001/api";
+const DEPLOYED_DEV_API_URL = "https://cbve0dgmh8.execute-api.ca-central-1.amazonaws.com/dev/api";
+
+const API_URL = LOCAL_API_URL
 
 let selectedFile = null;
 
@@ -54,7 +57,7 @@ function handleFileSelection(file) {
 async function getPermissionToUpload() {
     const fileHash = await calculateFileHash(selectedFile);
     if (VERBOSE) console.log("File Hash:", fileHash);
-    const response = await fetch(`${LOCAL_API_URL}/initiate-upload`, {
+    const response = await fetch(`${API_URL}/initiate-upload`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -122,7 +125,7 @@ downloadBtn.addEventListener('click', async () => {
     downloadBtn.disabled = true;
 
     try {
-        const response = await fetch(`${LOCAL_API_URL}/get-download-url`,
+        const response = await fetch(`${API_URL}/get-download-url`,
             {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
