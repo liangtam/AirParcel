@@ -24,13 +24,21 @@ Feel free to use the dummy text file in `test_data` folder to test upload and do
 - Use Postman or Hoppscotch to try the APIs!
 ![image](https://github.students.cs.ubc.ca/user-attachments/assets/a3f78118-d962-41d8-a666-a371875aaf18)
 ---
-#Dev deployment
+# Dev deployment
 ## Testing the Dev Deployed APIs
 - Use Postman or Hoppscotch! :)
 - https://cbve0dgmh8.execute-api.ca-central-1.amazonaws.com/dev/
 - https://cbve0dgmh8.execute-api.ca-central-1.amazonaws.com/dev/api/initiate-upload
 - https://cbve0dgmh8.execute-api.ca-central-1.amazonaws.com/dev/api/get-download-url
 ![image](https://github.students.cs.ubc.ca/user-attachments/assets/78f33f78-a3c2-434d-9f8f-9ba355094289)
+
+You can also, on the frontend code, change the api to either the local api or dev api.
+```const LOCAL_API_URL = "http://127.0.0.1:8001/api";
+const DEPLOYED_DEV_API_URL = "https://cbve0dgmh8.execute-api.ca-central-1.amazonaws.com/dev/api";
+
+// CHANGE THIS TO BE DEV OR LOCAL :)
+const API_URL = LOCAL_API_URL
+```
 
 
 
