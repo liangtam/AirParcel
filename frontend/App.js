@@ -12,7 +12,7 @@ const downloadBtn = document.getElementById('download-btn');
 const LOCAL_API_URL = "http://127.0.0.1:8001/api";
 const DEPLOYED_DEV_API_URL = "https://cbve0dgmh8.execute-api.ca-central-1.amazonaws.com/dev/api";
 
-const API_URL = LOCAL_API_URL
+const API_URL = DEPLOYED_DEV_API_URL
 
 let selectedFile = null;
 
