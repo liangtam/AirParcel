@@ -63,9 +63,13 @@ We did not simulate and instead actually tested our infra.
 
 We choose option 2 since our fastAPI was already written, and we get to learn how to use AWS.
 
+We will deploy our frontend on S3 using static website hosting as well!
+
 ## Deployment Gotchas
 - Make sure the main files are at root of zip
 - ensure zip files include dependencies by **using docker**. Dont just download dependencies manually on your own on your machine and put it in zip. Docker must use lambda image to download the dependencies for it to work
+- API gateway stagename appends the stage name to the API! e.g. if stage is dev, the path will be https://amazonmumojumo.com**/dev**/you-actual-defined-paths.
+    - FastAPI reads the path as /dev/your-actual-defined-path, so it will say not found. In the deployed lambda function on aws, add `root_path="/dev"` to the fast api routing code!!
 
 ## Resources
 - Get and Put S3 Boto3 guide https://jimbobbennett.dev/blogs/get-put-s3-boto/
@@ -76,4 +80,3 @@ We choose option 2 since our fastAPI was already written, and we get to learn ho
 - https://www.programiz.com/python-programming/datetime/strftime
 - Enable DynamoDB TTL https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-how-to.html 
 - Change lambda handler https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html
-- 
